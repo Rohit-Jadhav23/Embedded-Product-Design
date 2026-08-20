@@ -33,10 +33,10 @@ enable_language(C ASM)
 
 # Create an executable object type
 add_executable(${CMAKE_PROJECT_NAME})
-add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_OBJCOPY} -O ihex
     $<TARGET_FILE:${PROJECT_NAME}>
-    ${PROJECT_NAME}-V1.3.hex
+    ${PROJECT_NAME}-ND.hex
 )
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)

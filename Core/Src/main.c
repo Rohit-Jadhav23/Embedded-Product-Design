@@ -45,28 +45,25 @@
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
-ADC_HandleTypeDef hadc2;
-
 CAN_HandleTypeDef hcan1;
 
 UART_HandleTypeDef huart1;
 
 /* USER CODE BEGIN PV */
-CAN_RxHeaderTypeDef rxHeader; //CAN Bus Transmit Header
-CAN_TxHeaderTypeDef txHeader; //CAN Bus Receive Header
-uint8_t canRX[8] = {0,0,0,0,0,0,0,0};  //CAN Bus Receive Buffer
-CAN_FilterTypeDef canfil; //CAN Bus Filter
-uint32_t canMailbox; //CAN Bus Mail box variable
+CAN_RxHeaderTypeDef RxHeader; //CAN Bus Transmit Header
+CAN_TxHeaderTypeDef TxHeader; //CAN Bus Receive Header
+uint8_t CanRx[8] = {0,0,0,0,0,0,0,0};  //CAN Bus Receive Buffer
+CAN_FilterTypeDef CanFilter; //CAN Bus Filter
+uint32_t CanMailbox; //CAN Bus Mail box variable
 
 unsigned char Card[4]={0x04,0x00,0x00,0x00};
-int receive_flag; // detection of received message on CAN
-unsigned int operation,pin_no,pin_dir,pin_status; //Detection of operation
+int ReceiveFlag; // detection of received message on CAN
+unsigned int Operation,PinNo,PinDir,PinStatus; //Detection of Operation
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
-static void MX_ADC2_Init(void);
 static void MX_CAN1_Init(void);
 static void MX_USART1_UART_Init(void);
 /* USER CODE BEGIN PFP */
@@ -75,28 +72,6 @@ static void MX_USART1_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void ADC_ch0()
-{
-	ADC_ChannelConfTypeDef sConfig = {0};
-	sConfig.Channel = ADC_CHANNEL_0;
-  sConfig.Rank = 1;
-  sConfig.SamplingTime = ADC_SAMPLETIME_480CYCLES;
-  if (HAL_ADC_ConfigChannel(&hadc2, &sConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-}
-void ADC_ch3()
-{
-	ADC_ChannelConfTypeDef sConfig = {0};
-	sConfig.Channel = ADC_CHANNEL_3;
-  sConfig.Rank = 1;
-  sConfig.SamplingTime = ADC_SAMPLETIME_480CYCLES;
-  if (HAL_ADC_ConfigChannel(&hadc2, &sConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-}
 /* USER CODE END 0 */
 
 /**
@@ -129,31 +104,30 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   HAL_Delay(500);
-  MX_ADC2_Init();
   MX_CAN1_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   card_status();
 	
-  canfil.FilterBank = 0;
-	canfil.FilterMode = CAN_FILTERMODE_IDMASK;
-	canfil.FilterFIFOAssignment = CAN_RX_FIFO0;
-	canfil.FilterIdHigh =(0x7D0 + Card[3]) <<5;
-	canfil.FilterIdLow = 0;
-	canfil.FilterMaskIdHigh = 0xffff;
-	canfil.FilterMaskIdLow = 0;
-	canfil.FilterScale = CAN_FILTERSCALE_32BIT;
-	canfil.FilterActivation = ENABLE;
-	canfil.SlaveStartFilterBank = 14;
+  CanFilter.FilterBank = 0;
+	CanFilter.FilterMode = CAN_FILTERMODE_IDMASK;
+	CanFilter.FilterFIFOAssignment = CAN_RX_FIFO0;
+	CanFilter.FilterIdHigh =(0x7D0 + Card[3]) <<5;
+	CanFilter.FilterIdLow = 0;
+	CanFilter.FilterMaskIdHigh = 0xffff;
+	CanFilter.FilterMaskIdLow = 0;
+	CanFilter.FilterScale = CAN_FILTERSCALE_32BIT;
+	CanFilter.FilterActivation = ENABLE;
+	CanFilter.SlaveStartFilterBank = 14;
 
-	txHeader.DLC = 8;
-	txHeader.IDE = CAN_ID_STD;
-	txHeader.RTR = CAN_RTR_DATA;
-	txHeader.StdId =0x200 + Card[3]; //0X030; //fixed ID for OS to receive//variable ID for OS to receive 0x200 + Card[3] is used to send the message to OS as per the card number. For example, if card number is 4, then the ID will be 0x204. This allows OS to identify which card has sent the message.
-	txHeader.ExtId = 0x02;
-	txHeader.TransmitGlobalTime = DISABLE;
+	TxHeader.DLC = 8;
+	TxHeader.IDE = CAN_ID_STD;
+	TxHeader.RTR = CAN_RTR_DATA;
+	TxHeader.StdId =0x200 + Card[3]; //0X030; //fixed ID for OS to receive//variable ID for OS to receive 0x200 + Card[3] is used to send the message to OS as per the card number. For example, if card number is 4, then the ID will be 0x204. This allows OS to identify which card has sent the message.
+	TxHeader.ExtId = 0x02;
+	TxHeader.TransmitGlobalTime = DISABLE;
 
-	HAL_CAN_ConfigFilter(&hcan1,&canfil);
+	HAL_CAN_ConfigFilter(&hcan1,&CanFilter);
 	if(HAL_CAN_Start(&hcan1)==HAL_OK)
 	{
 		HAL_CAN_ActivateNotification(&hcan1,CAN_IT_RX_FIFO0_MSG_PENDING);
@@ -175,9 +149,9 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    if(receive_flag==1)
+    if(ReceiveFlag==1)
 				{
-					switch(operation)
+					switch(Operation)
 					{
 					case 1:
 						HAL_GPIO_WritePin(GPIOG, C_Pin, 0);//changed to C_Pin from GPIO_PIN_12
@@ -204,13 +178,8 @@ int main(void)
 		        HAL_GPIO_WritePin(GPIOG, D_Pin, 0);
 						reinit();
 						break;
-					case 6:
-					  HAL_GPIO_WritePin(GPIOG, C_Pin, 1);
-		        HAL_GPIO_WritePin(GPIOG, D_Pin, 1);
-						analog_read();
-						break;
 					}
-					receive_flag = 0;
+					ReceiveFlag = 0;
 				}
     /* USER CODE BEGIN 3 */
   }
@@ -267,67 +236,6 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
-}
-
-/**
-  * @brief ADC2 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_ADC2_Init(void)
-{
-
-  /* USER CODE BEGIN ADC2_Init 0 */
-
-  /* USER CODE END ADC2_Init 0 */
-
-  ADC_ChannelConfTypeDef sConfig = {0};
-
-  /* USER CODE BEGIN ADC2_Init 1 */
-
-  /* USER CODE END ADC2_Init 1 */
-
-  /** Configure the global features of the ADC (Clock, Resolution, Data Alignment and number of conversion)
-  */
-  hadc2.Instance = ADC2;
-  hadc2.Init.ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV4;
-  hadc2.Init.Resolution = ADC_RESOLUTION_12B;
-  hadc2.Init.ScanConvMode = ENABLE;
-  hadc2.Init.ContinuousConvMode = ENABLE;
-  hadc2.Init.DiscontinuousConvMode = DISABLE;
-  hadc2.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
-  hadc2.Init.ExternalTrigConv = ADC_SOFTWARE_START;
-  hadc2.Init.DataAlign = ADC_DATAALIGN_RIGHT;
-  hadc2.Init.NbrOfConversion = 2;
-  hadc2.Init.DMAContinuousRequests = DISABLE;
-  hadc2.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
-  if (HAL_ADC_Init(&hadc2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-
-  /** Configure for the selected ADC regular channel its corresponding rank in the sequencer and its sample time.
-  */
-  sConfig.Channel = ADC_CHANNEL_0;
-  sConfig.Rank = 1;
-  sConfig.SamplingTime = ADC_SAMPLETIME_15CYCLES;
-  if (HAL_ADC_ConfigChannel(&hadc2, &sConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-
-  /** Configure for the selected ADC regular channel its corresponding rank in the sequencer and its sample time.
-  */
-  sConfig.Channel = ADC_CHANNEL_3;
-  sConfig.Rank = 2;
-  if (HAL_ADC_ConfigChannel(&hadc2, &sConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN ADC2_Init 2 */
-
-  /* USER CODE END ADC2_Init 2 */
-
 }
 
 /**
@@ -565,13 +473,13 @@ static void MX_GPIO_Init(void)
 /* USER CODE BEGIN 4 */
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan1)
 {
-    if(HAL_CAN_GetRxMessage(hcan1, CAN_RX_FIFO0, &rxHeader, canRX) == HAL_OK)
+    if(HAL_CAN_GetRxMessage(hcan1, CAN_RX_FIFO0, &RxHeader, CanRx) == HAL_OK)
     {
-        operation  = canRX[0];
-        pin_no     = canRX[1];
-        pin_dir    = canRX[2];
-        pin_status = canRX[3];
-        receive_flag = 1;
+        Operation  = CanRx[0];
+        PinNo     = CanRx[1];
+        PinDir    = CanRx[2];
+        PinStatus = CanRx[3];
+        ReceiveFlag = 1;
     }
     else
     {
