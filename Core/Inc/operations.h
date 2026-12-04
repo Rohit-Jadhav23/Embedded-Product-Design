@@ -13,8 +13,5 @@ void single_write();
 void multiple_read();
 void card_status();
 void reinit();
-void analog_read();
-void ADC_ch0();
-void ADC_ch3();
 
 #endif
