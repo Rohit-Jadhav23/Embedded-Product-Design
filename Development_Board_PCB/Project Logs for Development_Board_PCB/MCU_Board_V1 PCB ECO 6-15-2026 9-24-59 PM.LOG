@@ -1,0 +1,7 @@
+Removed Pin From Net: NetName=VCC3V3 Pin=Analog-1
+Removed Pin From Net: NetName=PA0 Pin=Analog-2
+Removed Pin From Net: NetName=GND Pin=Analog-3
+Removed Member From Class: ClassName=MCU_Board Member=Analog
+Change Component Footprint: Designator=C1 Old Footprint=CAP 0805 New Footprint=CAPC2012X70N
+Change Component Footprint: Designator=C2 Old Footprint=CAP 0805 New Footprint=CAPC2012X70N
+Added Room: Name=MCU_Board

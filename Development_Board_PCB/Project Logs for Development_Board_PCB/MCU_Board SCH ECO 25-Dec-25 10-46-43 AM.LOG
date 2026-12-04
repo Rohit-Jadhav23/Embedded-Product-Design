@@ -1,0 +1,5 @@
+Remove Pin=J7-1 From Net=VCC3V3
+Remove Pin=J7-2 From Net=PA9
+Remove Pin=J7-3 From Net=PA10
+Remove Pin=J7-4 From Net=GND
+Remove Pin=R2-2 From Net=PC13

@@ -1,0 +1,23 @@
+# ninja log v7
+68	718	7968335753876243	CMakeFiles/FCC_ROHIT.dir/startup_stm32f103xb.s.obj	fddfa2d072d6c7d3
+242	1154	7991671240889518	CMakeFiles/FCC_ROHIT.dir/Core/Src/sysmem.c.obj	8efaad66b027375f
+251	1233	7991671240981672	CMakeFiles/FCC_ROHIT.dir/Core/Src/syscalls.c.obj	6002eb349849c45e
+54	1567	7991671239003860	CMakeFiles/FCC_ROHIT.dir/Core/Src/main.c.obj	a3b4d11409393202
+262	1464	7991671241091422	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj	335714470d897005
+236	1445	7991671240825692	CMakeFiles/FCC_ROHIT.dir/Core/Src/stm32f1xx_hal_msp.c.obj	f36d0ef283654ea2
+257	1404	7991671241041508	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj	8470b1253365356b
+1154	2014	7991671250010179	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj	cf3857c9e5dc6e61
+269	1765	7991671241153104	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj	8b3ca52476345989
+1233	2171	7991671250798592	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj	340ac6c647ffe35d
+1346	2140	7991671251924924	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj	32005e0322be3775
+1404	2204	7991671252516246	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj	342f2185623e44b1
+1456	2344	7991671253031463	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj	4b186d04969cfd1
+1464	2229	7991671253113705	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj	d5cb497fd96dc0cf
+1506	2274	7991671253533018	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj	848b750cffee6b22
+1765	2372	7991671256112806	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj	d55553fc6cfbb134
+1567	2382	7991671254130564	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj	2c3558f2e09bc9d9
+217	1456	7991671240642660	CMakeFiles/FCC_ROHIT.dir/Core/Src/usart.c.obj	1e503e416db4353
+202	1346	7991671240487978	CMakeFiles/FCC_ROHIT.dir/Core/Src/gpio.c.obj	1a7b5933ae7fb74c
+230	1506	7991671240762351	CMakeFiles/FCC_ROHIT.dir/Core/Src/stm32f1xx_it.c.obj	555641bb9c08ad64
+1445	2161	7991671252926226	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj	2c7f2185920ee2c
+53	1694	7992294587154157	FCC_ROHIT.elf	15c742b9971b474b

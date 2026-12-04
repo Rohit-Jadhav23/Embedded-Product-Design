@@ -1,0 +1,13 @@
+Change Component Footprint: Designator=BOOT Old Footprint=CON3_103185_P284 New Footprint=HEADER 3PIN 2.54MM CON3_103185_P284
+Change Component Footprint: Designator=R2 Old Footprint=RESC2012X60N New Footprint=AXIAL-0.3
+Change Component Designator: OldDesignator= NewDesignator=LED1
+Change Component Designator: OldDesignator= NewDesignator=LED2
+Change Component Designator: OldDesignator= NewDesignator=LED3
+Change Component Designator: OldDesignator= NewDesignator=P1
+Change Component Designator: OldDesignator= NewDesignator=P2
+Added Member To Class: ClassName=MCU_Board Member=Component LED1 BLUE
+Added Member To Class: ClassName=MCU_Board Member=Component LED2 RED
+Added Member To Class: ClassName=MCU_Board Member=Component LED3 GREEN
+Added Member To Class: ClassName=MCU_Board Member=Component P1 Header 20
+Added Member To Class: ClassName=MCU_Board Member=Component P2 Header 20
+Added Room: Name=MCU_Board
