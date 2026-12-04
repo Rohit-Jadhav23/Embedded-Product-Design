@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=GND Pin=P9-1
+Removed Pin From Net: NetName=5V Pin=P9-2
+Removed Member From Class: ClassName=MCU_Board Member=P9
+Added Room: Name=MCU_Board

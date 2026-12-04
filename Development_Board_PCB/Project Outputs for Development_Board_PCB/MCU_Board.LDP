@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: D:\Rohit Jadhav\Altium_projects\Development_Board_PCB\MCU_Board.PcbDoc
+LayersSetName=Top_Bot_Plated_Thru_Holes|DrillFile=mcu_board-roundholes-plated.txt|DrillLayers=gtl,gbl
+LayersSetName=Top_Bot_Plated_Slot_Holes|DrillFile=mcu_board-slotholes-plated.txt|DrillLayers=gtl,gbl

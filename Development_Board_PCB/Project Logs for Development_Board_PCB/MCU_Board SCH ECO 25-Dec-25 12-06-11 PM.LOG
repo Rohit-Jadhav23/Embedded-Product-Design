@@ -1,0 +1,4 @@
+Change Component Footprint: Designator=P9 Old Footprint=CON3_103185_P284 New Footprint=CONN_AE-6410-02A_MOL
+Change Component Footprint: Designator=R2 Old Footprint=RESC3116X65N New Footprint=RESC2012X60N
+Change Component Designator: OldDesignator=J1 NewDesignator=J1 SWD
+Change Component Designator: OldDesignator=J7 NewDesignator=J7 serial port

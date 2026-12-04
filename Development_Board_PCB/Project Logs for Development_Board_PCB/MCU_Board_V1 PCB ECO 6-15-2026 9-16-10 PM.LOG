@@ -1,0 +1,12 @@
+Change Component Footprint: Designator=C8 Old Footprint=CAP 0805 New Footprint=Capacitor CERAMIC DISC 5MM
+Change Component Footprint: Designator=C9 Old Footprint=CAP 0805 New Footprint=Capacitor CERAMIC DISC 5MM
+Change Component Footprint: Designator=C10 Old Footprint=CAP 0805 New Footprint=Capacitor CERAMIC DISC 5MM
+Change Component Footprint: Designator=C11 Old Footprint=CAP 0805 New Footprint=Capacitor CERAMIC DISC 5MM
+Change Component Footprint: Designator=C4 Old Footprint=CAP 0805 New Footprint=CAPC2012X70N
+Change Component Footprint: Designator=C5 Old Footprint=CAP 0805 New Footprint=CAPC2012X70N
+Change Component Footprint: Designator=C6 Old Footprint=CAP 0805 New Footprint=CAPC2012X70N
+Change Component Footprint: Designator=C7 Old Footprint=CAP 0805 New Footprint=CAPC2012X70N
+Change Component Footprint: Designator=J8 Old Footprint=CONN_2305018-2_TEC New Footprint=CONN_USB4505_GCT
+Change Component Footprint: Designator=P9 Old Footprint=CONN_AE-6410-02A_MOL New Footprint=CON2
+Change Component Footprint: Designator=S1 Old Footprint=RESET SWITCH TL1105CF160Q New Footprint=TL1105CF160Q
+Added Room: Name=MCU_Board

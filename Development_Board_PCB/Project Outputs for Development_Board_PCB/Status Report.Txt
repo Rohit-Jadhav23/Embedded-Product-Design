@@ -1,0 +1,25 @@
+Output: Gerber Files
+Type  : Gerber
+From  : Variant [[No Variations]] of Project [Development_Board_PCB.PrjPcb]
+   Generated File[MCU_Board_V1.GTO]
+   Generated File[MCU_Board_V1.GTP]
+   Generated File[MCU_Board_V1.GTS]
+   Generated File[MCU_Board_V1.GTL]
+   Generated File[MCU_Board_V1.GBL]
+   Generated File[MCU_Board_V1.GBS]
+   Generated File[MCU_Board_V1.GBP]
+   Generated File[MCU_Board_V1.GBO]
+   Generated File[MCU_Board_V1.GKO]
+   Generated File[MCU_Board_V1.GPT]
+   Generated File[MCU_Board_V1.GPB]
+   Generated File[MCU_Board_V1.GD1]
+   Generated File[MCU_Board_V1.GG1]
+   Generated File[MCU_Board_V1.RUL]
+   Generated File[MCU_Board_V1.EXTREP]
+   Generated File[MCU_Board_V1.REP]
+
+
+Files Generated   : 16
+Documents Printed : 0
+
+Finished Output Generation At 12:47:57 PM On 02-Jan-26
