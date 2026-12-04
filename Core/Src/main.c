@@ -112,9 +112,11 @@ int main(void)
   CanFilter.FilterBank = 0;
 	CanFilter.FilterMode = CAN_FILTERMODE_IDMASK;
 	CanFilter.FilterFIFOAssignment = CAN_RX_FIFO0;
-	CanFilter.FilterIdHigh =(0x7D0 + Card[3]) <<5;
+	// CanFilter.FilterIdHigh =(0x7D0 + Card[3]) <<5;
+  CanFilter.FilterIdHigh = 0x700 << 5;
 	CanFilter.FilterIdLow = 0;
-	CanFilter.FilterMaskIdHigh = 0xffff;
+	// CanFilter.FilterMaskIdHigh = 0xffff;
+  CanFilter.FilterMaskIdHigh = 0x700 << 5;
 	CanFilter.FilterMaskIdLow = 0;
 	CanFilter.FilterScale = CAN_FILTERSCALE_32BIT;
 	CanFilter.FilterActivation = ENABLE;
@@ -471,15 +473,24 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+int ActiveVirtualCard = 1; // Global variable to store the requested ID
+
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan1)
 {
     if(HAL_CAN_GetRxMessage(hcan1, CAN_RX_FIFO0, &RxHeader, CanRx) == HAL_OK)
     {
-        Operation  = CanRx[0];
-        PinNo     = CanRx[1];
-        PinDir    = CanRx[2];
-        PinStatus = CanRx[3];
-        ReceiveFlag = 1;
+        // Check if the ID falls in our 20-card spoofing range (0x7D1 to 0x7E4)
+        if(RxHeader.StdId >= 0x7D1 && RxHeader.StdId <= 0x7E4) 
+        {
+            // Extract which virtual card the SBC is addressing (1 to 20)
+            ActiveVirtualCard = RxHeader.StdId - 0x7D0; 
+
+            Operation = CanRx[0];
+            PinNo     = CanRx[1];
+            PinDir    = CanRx[2];
+            PinStatus = CanRx[3];
+            ReceiveFlag = 1;
+        }
     }
     else
     {

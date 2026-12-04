@@ -36,7 +36,7 @@ add_executable(${CMAKE_PROJECT_NAME})
 add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_OBJCOPY} -O ihex
     $<TARGET_FILE:${PROJECT_NAME}>
-    ${PROJECT_NAME}-ND.hex
+    ${PROJECT_NAME}-20IOCard.hex
 )
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
